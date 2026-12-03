@@ -1,38 +1,94 @@
-class Parcel:
-    def __init__(self, tracking, owner, collected):
-        self.___tracking = tracking
-        self.__owner = owner
-        self.__collected = collected
-    def mark_collected(self):
-        if self.__collected == False:
-            self.__collected = True
-        print('Already collected')
-    def get_tracking(self):
-        return self.___tracking
-    def get_owner(self):
-        return self.__owner
-    def get_collected(self):
-        return self.__collected
-class ParcelDeck(Parcel):
-    def __init__(self, tracking, owner, collected):
-        super().__init__(tracking, owner, collected)
-        
-    def registor(self, id, owner, tracking):
-        desk = {}
-        if id not in self.__tracking:
-            raise ValueError('No ID REGIRTORED')
-        return id.append[desk]
-    def pending_for(self, owner):
-        owner = {}
-        return self.__owner.append[owner]
-    def pickup(self, id, owner):
-        print('ID: ' , id)
-        print('OWNER: ',  owner)
-    def __len__(self, desk):
-        return len(desk)
 
-# b1 = ParcelDeck('4324' , 'talay', False)
-# b1.mark_collected()
-# b1.pickup('4324', 'Talay')
-# desk = ParcelDeck('4324' , 'talay', False)
-# desk.__len__()
+
+class Parcel:
+    """One parcel with a tracking ID, an owner, and pickup status.
+
+    Use non-public instance attributes (leading underscore) internally.
+    Public properties below are read-only.
+
+    >>> p = Parcel('  PK-10  ', '  Mali  ')
+    >>> (p.tracking_id, p.owner, p.collected)
+    ('PK-10', 'Mali', False)
+    >>> str(p)
+    'PK-10 | Mali | pending'
+    """
+
+    def __init__(self, tracking_id: str, owner: str):
+        """Strip surrounding whitespace; reject empty/non-string values.
+
+        Raise ValueError if either input is not a nonempty string
+        after stripping whitespace.
+
+        >>> Parcel('', 'Mali')
+        Traceback (most recent call last):
+        ...
+        ValueError: tracking_id and owner must be nonempty strings
+        >>> Parcel('PK-10', '   ')
+        Traceback (most recent call last):
+        ...
+        ValueError: tracking_id and owner must be nonempty strings
+        """
+        # TODO: validate inputs; initialize _tracking_id, _owner, _collected.
+        raise NotImplementedError('TODO: Parcel.__init__')
+
+    @property
+    def tracking_id(self) -> str:
+        """Read-only normalized tracking ID.
+
+        >>> Parcel(' PK-2 ', 'Nok').tracking_id
+        'PK-2'
+        """
+        # TODO
+        raise NotImplementedError('TODO: Parcel.tracking_id')
+
+    @property
+    def owner(self) -> str:
+        """Read-only normalized recipient name.
+
+        >>> Parcel('PK-2', ' Nok ').owner
+        'Nok'
+        """
+        # TODO
+        raise NotImplementedError('TODO: Parcel.owner')
+
+    @property
+    def collected(self) -> bool:
+        """Whether the parcel has been collected.
+
+        >>> p = Parcel('PK-2', 'Nok')
+        >>> p.collected
+        False
+        >>> p.mark_collected()
+        >>> p.collected
+        True
+        """
+        # TODO
+        raise NotImplementedError('TODO: Parcel.collected')
+
+    def mark_collected(self) -> None:
+        """Change pending to collected; reject a second collection.
+
+        >>> p = Parcel('PK-2', 'Nok')
+        >>> p.mark_collected()
+        >>> p.collected
+        True
+        >>> p.mark_collected()
+        Traceback (most recent call last):
+        ...
+        ValueError: parcel already collected
+        """
+        # TODO
+        raise NotImplementedError('TODO: Parcel.mark_collected')
+
+    def __str__(self) -> str:
+        """Friendly display: '<id> | <owner> | pending/collected'.
+
+        >>> p = Parcel('PK-2', 'Nok')
+        >>> str(p)
+        'PK-2 | Nok | pending'
+        >>> p.mark_collected()
+        >>> str(p)
+        'PK-2 | Nok | collected'
+        """
+        # TODO
+        raise NotImplementedError('TODO: Parcel.__str__')
